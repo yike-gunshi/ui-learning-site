@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+<rect width="1200" height="720" rx="32" fill="#0E1322"/>
+<text x="72" y="96" fill="#F3F6FF" font-size="44" font-family="Arial" font-weight="700">Button Variants / 按钮变体图例</text>
+<text x="72" y="136" fill="#93A8D2" font-size="22" font-family="Arial">不是所有按钮都该一样抢眼；它们承担的是不同优先级。</text>
+<rect x="72" y="200" width="220" height="68" rx="18" fill="#E8F0FF"/><text x="139" y="243" fill="#0E1322" font-size="28" font-family="Arial" font-weight="700">Primary</text>
+<rect x="320" y="200" width="220" height="68" rx="18" fill="#16223E" stroke="#334A7B"/><text x="386" y="243" fill="#E5EDFF" font-size="28" font-family="Arial">Secondary</text>
+<rect x="568" y="200" width="220" height="68" rx="18" fill="#0E1322" stroke="#334A7B"/><text x="645" y="243" fill="#D2DDF7" font-size="28" font-family="Arial">Ghost</text>
+<rect x="816" y="200" width="220" height="68" rx="18" fill="#4D1F28" stroke="#8A3B48"/><text x="857" y="243" fill="#FFE1E5" font-size="28" font-family="Arial" font-weight="700">Destructive</text>
+<rect x="72" y="332" width="220" height="68" rx="18" fill="#1B2C4D"/><circle cx="122" cy="366" r="10" fill="#C8DCFF"/><text x="149" y="375" fill="#EAF1FF" font-size="28" font-family="Arial">With icon</text>
+<rect x="320" y="332" width="220" height="68" rx="18" fill="#E8F0FF" opacity="0.65"/><text x="402" y="375" fill="#47536C" font-size="28" font-family="Arial">Loading</text><circle cx="374" cy="366" r="11" stroke="#47536C" stroke-width="4" stroke-dasharray="10 8"/>
+<rect x="568" y="332" width="220" height="68" rx="18" fill="#10192D" stroke="#223154" opacity="0.55"/><text x="644" y="375" fill="#7184AD" font-size="28" font-family="Arial">Disabled</text>
+<rect x="816" y="332" width="220" height="68" rx="18" fill="#E8F0FF"/><rect x="938" y="332" width="98" height="68" rx="18" fill="#D0DEF8"/><text x="856" y="375" fill="#0E1322" font-size="24" font-family="Arial" font-weight="700">Split action</text>
+<rect x="72" y="476" width="1064" height="160" rx="24" fill="#111C34" stroke="#27385F"/>
+<text x="104" y="528" fill="#DDE7FF" font-size="28" font-family="Arial" font-weight="700">阅读重点</text>
+<text x="104" y="572" fill="#AFC0E5" font-size="22" font-family="Arial">1. Primary 最少，一个区域最好只有一个真正主行动。</text>
+<text x="104" y="606" fill="#AFC0E5" font-size="22" font-family="Arial">2. Secondary / Ghost 要学会退让，让用户知道“还有别的路，但不是首选”。</text>
+<text x="104" y="640" fill="#AFC0E5" font-size="22" font-family="Arial">3. Danger / Loading / Disabled 都属于状态设计，不是单纯换个颜色。</text>
+</svg>

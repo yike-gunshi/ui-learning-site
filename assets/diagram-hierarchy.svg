@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+<rect width="1200" height="720" rx="32" fill="#0F172A"/>
+<rect x="56" y="56" width="1088" height="608" rx="24" fill="#111C34" stroke="#2B3A63"/>
+<text x="88" y="120" fill="#DDE7FF" font-size="44" font-family="Arial" font-weight="700">Hierarchy / 信息层级图例</text>
+<text x="88" y="162" fill="#91A6D3" font-size="22" font-family="Arial">看一个页面时，先判断：标题、正文、辅助信息、主按钮、次按钮谁最重要。</text>
+<rect x="88" y="210" width="680" height="360" rx="24" fill="#0D1528" stroke="#223154"/>
+<text x="128" y="280" fill="#F6F8FF" font-size="34" font-family="Arial" font-weight="700">Project analytics dashboard</text>
+<text x="128" y="322" fill="#8FA5D0" font-size="20" font-family="Arial">This headline should be the first thing you see.</text>
+<rect x="128" y="360" width="168" height="56" rx="16" fill="#E8F0FF"/>
+<text x="170" y="395" fill="#0F172A" font-size="22" font-family="Arial" font-weight="700">Primary</text>
+<rect x="314" y="360" width="168" height="56" rx="16" fill="#16233F" stroke="#344A79"/>
+<text x="353" y="395" fill="#D9E5FF" font-size="22" font-family="Arial">Secondary</text>
+<rect x="128" y="454" width="600" height="76" rx="18" fill="#131F38"/>
+<text x="156" y="496" fill="#B8C7E8" font-size="22" font-family="Arial">Supporting copy lives here. It is readable but intentionally lighter.</text>
+<path d="M806 260 C868 260 874 260 934 260" stroke="#82B3FF" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="948" y="268" fill="#82B3FF" font-size="22" font-family="Arial">1. 主标题最大</text>
+<path d="M806 388 C868 388 874 388 934 388" stroke="#A6FFD3" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="948" y="396" fill="#A6FFD3" font-size="22" font-family="Arial">2. 主按钮最重</text>
+<path d="M806 496 C868 496 874 496 934 496" stroke="#FFC98A" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="948" y="504" fill="#FFC98A" font-size="22" font-family="Arial">3. 辅助文案更轻</text>
+<text x="88" y="622" fill="#DDE7FF" font-size="24" font-family="Arial" font-weight="700">结论</text>
+<text x="88" y="656" fill="#93A8D2" font-size="22" font-family="Arial">如果页面里所有元素都一样重，用户就不知道该先看哪里，也不知道该先点什么。</text>
+</svg>

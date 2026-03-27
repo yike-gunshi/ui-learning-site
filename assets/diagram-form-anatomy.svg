@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+<rect width="1200" height="760" rx="32" fill="#0E1425"/>
+<text x="72" y="96" fill="#F3F6FF" font-size="44" font-family="Arial" font-weight="700">Form Anatomy / 表单单元图例</text>
+<text x="72" y="136" fill="#93A8D2" font-size="22" font-family="Arial">一个成熟的表单单元 = Label + Input + Help text + Validation + Clear next action</text>
+<rect x="96" y="208" width="560" height="420" rx="28" fill="#101A31" stroke="#2A3A61"/>
+<text x="132" y="270" fill="#EAF0FF" font-size="24" font-family="Arial" font-weight="700">Email address</text>
+<text x="308" y="270" fill="#F7B5BD" font-size="24" font-family="Arial">*</text>
+<rect x="132" y="296" width="488" height="76" rx="18" fill="#131F38" stroke="#436099" stroke-width="3"/>
+<text x="160" y="342" fill="#7F93BD" font-size="24" font-family="Arial">name@company.com</text>
+<text x="132" y="410" fill="#9EB0D6" font-size="20" font-family="Arial">We only use this to send project updates.</text>
+<circle cx="148" cy="486" r="10" fill="#FF808F"/>
+<text x="172" y="494" fill="#FFD6DB" font-size="22" font-family="Arial">Please enter a valid work email.</text>
+<rect x="132" y="536" width="190" height="58" rx="16" fill="#E8F0FF"/>
+<text x="183" y="572" fill="#0F172A" font-size="24" font-family="Arial" font-weight="700">Continue</text>
+<path d="M700 260 C760 260 790 260 848 260" stroke="#82B3FF" stroke-width="4" stroke-dasharray="8 10"/><text x="864" y="268" fill="#82B3FF" font-size="22" font-family="Arial">Label：告诉用户这格是什么</text>
+<path d="M700 334 C760 334 790 334 848 334" stroke="#A6FFD3" stroke-width="4" stroke-dasharray="8 10"/><text x="864" y="342" fill="#A6FFD3" font-size="22" font-family="Arial">Focus：当前输入焦点</text>
+<path d="M700 410 C760 410 790 410 848 410" stroke="#FFC98A" stroke-width="4" stroke-dasharray="8 10"/><text x="864" y="418" fill="#FFC98A" font-size="22" font-family="Arial">Help text：提前减少疑问</text>
+<path d="M700 486 C760 486 790 486 848 486" stroke="#FF9BA7" stroke-width="4" stroke-dasharray="8 10"/><text x="864" y="494" fill="#FFB4BD" font-size="22" font-family="Arial">Error：明确指出问题</text>
+<text x="72" y="700" fill="#AFC0E5" font-size="22" font-family="Arial">经验：不要只放 placeholder 不放 label；不要等提交后才告诉用户哪里错了。</text>
+</svg>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI 完整学习手册</title>
+  <style>
+    :root {
+      --bg:#0d1323; --bg2:#121b31; --panel:rgba(255,255,255,.05); --line:rgba(255,255,255,.12);
+      --text:#f5f1ea; --muted:#b9c2d8; --accent:#8fb7ff; --mint:#b7ffd9; --warm:#ffd8a8; --shadow:0 24px 80px rgba(0,0,0,.38);
+    }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65;
+      background:radial-gradient(circle at top left, rgba(143,183,255,.16), transparent 26%), radial-gradient(circle at 80% 10%, rgba(183,255,217,.10), transparent 22%), linear-gradient(180deg,#0d1323 0%, #10182c 40%, #131d36 100%);
+    }
+    a { color:#d7e5ff; }
+    .shell { width:min(1480px, calc(100vw - 28px)); margin:0 auto; display:grid; grid-template-columns:300px minmax(0,1fr); gap:24px; padding:24px 0 72px; }
+    .nav { position:sticky; top:16px; align-self:start; background:rgba(10,16,30,.75); border:1px solid var(--line); border-radius:28px; padding:20px; backdrop-filter: blur(18px); box-shadow:var(--shadow); }
+    .nav h1 { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; font-size:34px; line-height:1.02; margin:0; }
+    .nav .mini { color:var(--mint); text-transform:uppercase; letter-spacing:.16em; font-size:12px; margin-bottom:8px; }
+    .nav p { color:var(--muted); font-size:14px; }
+    .toc { display:grid; gap:10px; margin:18px 0; }
+    .toc a { text-decoration:none; color:var(--text); padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid transparent; }
+    .toc a:hover { border-color:var(--line); background:rgba(255,255,255,.08); }
+    .nav .smalllinks { border-top:1px solid var(--line); padding-top:16px; font-size:14px; color:var(--muted); }
+    .nav .smalllinks a { display:block; margin-top:8px; }
+    .main { display:grid; gap:24px; min-width:0; }
+    .hero { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:36px; padding:34px; box-shadow:var(--shadow); background:linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.02)), radial-gradient(circle at top right, rgba(143,183,255,.22), transparent 30%), radial-gradient(circle at 20% 20%, rgba(255,216,168,.14), transparent 24%); }
+    .hero::after { content:""; position:absolute; right:-80px; bottom:-80px; width:280px; height:280px; border-radius:999px; background:radial-gradient(circle, rgba(183,255,217,.12), transparent 70%); filter:blur(10px); }
+    .kicker { color:var(--mint); text-transform:uppercase; letter-spacing:.16em; font-size:12px; margin:0 0 8px; }
+    .hero h2, .section-head h2 { font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif; margin:0 0 12px; }
+    .hero h2 { font-size:clamp(42px,6vw,76px); line-height:.96; max-width:900px; }
+    .lead { color:#d7deef; font-size:18px; max-width:900px; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:24px; }
+    .stat { background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:18px; padding:16px; }
+    .stat .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.12em; }
+    .stat strong { display:block; font-size:30px; margin-top:8px; }
+    .section-block { background:rgba(255,255,255,.045); border:1px solid var(--line); border-radius:30px; padding:28px; box-shadow:var(--shadow); }
+    .section-head h2 { font-size:38px; }
+    .section-head p, .section-block > p { color:var(--muted); max-width:920px; }
+    .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .info-card, .gh-card, .phase-card { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:22px; padding:20px; }
+    .info-card h3, .gh-card h3, .phase-card h3 { margin:0 0 8px; font-size:24px; }
+    .style { color:#ecf1ff; font-weight:600; }
+    .library-grid, .diagram-grid, .gh-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:18px; margin-top:18px; }
+    .library-card, .diagram-card { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:var(--shadow); }
+    .library-card img, .diagram-card img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#11182a; }
+    .card-body { padding:18px; }
+    .eyebrow { color:var(--accent); font-size:12px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:8px; }
+    .focus { color:var(--muted); font-size:14px; }
+    .button-link, .ghost-link { display:inline-block; margin-top:10px; text-decoration:none; font-weight:700; }
+    .button-link { color:#0e1322; background:linear-gradient(135deg,#dce8ff,#9bc4ff); padding:10px 14px; border-radius:12px; }
+    .ghost-link { color:#d7e5ff; padding:8px 0; }
+    ul { margin:0; padding-left:18px; color:var(--muted); } li + li { margin-top:6px; }
+    .callout { background:linear-gradient(180deg, rgba(143,183,255,.08), rgba(143,183,255,.03)); border:1px solid rgba(143,183,255,.22); border-radius:20px; padding:18px; color:#d9e4ff; }
+    table { width:100%; border-collapse:collapse; margin-top:18px; font-size:15px; }
+    th, td { text-align:left; padding:14px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--mint); text-transform:uppercase; letter-spacing:.12em; font-size:12px; }
+    .archive-list { columns:2; gap:28px; }
+    .footer-note { color:var(--muted); font-size:15px; }
+    @media (max-width:1100px) {
+      .shell { grid-template-columns:1fr; } .nav { position:relative; top:0; }
+      .stats, .grid2, .grid3 { grid-template-columns:1fr; } .archive-list { columns:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <div class="mini">UI Knowledge Base</div>
+      <h1>UI 完整学习手册</h1>
+      <p>这不是索引页，而是一个可以直接读完的 UI 学习站点：首页就包含地图、图例、原则、GitHub 调研、来源与归档。</p>
+      <nav class="toc">
+        <a href="#start">开始</a>
+        <a href="#what">UI 到底在学什么</a>
+        <a href="#diagrams">图例画廊</a>
+        <a href="#libraries">UI 库地图</a>
+        <a href="#principles">基础原则</a>
+        <a href="#components">组件与高级交互</a>
+        <a href="#atlas">组件图鉴深挖</a>
+        <a href="#github">GitHub 调研</a>
+        <a href="#sources">来源与归档</a>
+      </nav>
+      <div class="smalllinks">
+        <strong>配套文件</strong>
+        <a href="00-ui-complete-guide.md">完整 Markdown 手册</a>
+        <a href="05-github-research-summary.md">GitHub 调研总结</a>
+        <a href="06-best-practices-from-github.md">最佳实践总结</a>
+        <a href="07-reference-sources.md">来源总表</a>
+        <a href="08-ui-review-checklist.md">UI Review Checklist</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero" id="start">
+        <p class="kicker">A single-page handbook for serious beginners</p>
+        <h2>从“看组件”进化到“理解 UI 系统”</h2>
+        <p class="lead">把你想象成设计小白，但学习能力很强。那这份站点就不是简单告诉你“有哪些库”，而是帮你建立框架：哪些库该看、怎么观察一个组件、怎么理解高级交互、怎么从 GitHub 学最佳实践、怎么保留来源，最后还能把这套资料继续长成独立仓库。</p>
+        <div class="stats">
+          <div class="stat"><div class="label">设计系统 / 组件库</div><strong>16</strong></div>
+          <div class="stat"><div class="label">图例</div><strong>13</strong></div>
+          <div class="stat"><div class="label">GitHub 研究源</div><strong>10</strong></div>
+          <div class="stat"><div class="label">推荐学习周期</div><strong>30 天</strong></div>
+        </div>
+      </section>
+
+      <section class="section-block" id="what">
+        <div class="section-head"><p class="kicker">Mental Model</p><h2>UI 到底在学什么</h2><p>如果只把 UI 理解成“颜色和圆角”，学习会很快卡住。真正成熟的 UI 至少有四层：视觉层、组件层、结构层、交互层。</p></div>
+        <div class="grid2">
+          <article class="info-card"><h3>视觉层</h3><p>颜色、字体、图标、阴影、圆角、留白。它决定界面的气质，但不能代替结构。</p></article>
+          <article class="info-card"><h3>组件层</h3><p>Button、Input、Card、Table、Dialog、Tabs、Toast。它决定页面由哪些“构件”组成。</p></article>
+          <article class="info-card"><h3>结构层</h3><p>信息架构、页面骨架、主次关系、扫描路径。很多高级感来自这一层，而不是视觉特效。</p></article>
+          <article class="info-card"><h3>交互层</h3><p>状态、反馈、错误恢复、快捷操作、键盘、拖拽、撤销。它决定产品顺不顺手。</p></article>
+        </div>
+        <div class="callout" style="margin-top:18px;">一句话记住：<strong>UI 不只是“长什么样”，而是“让用户更快看懂、更快操作、更少犯错”</strong>。</div>
+      </section>
+
+      <section class="section-block" id="diagrams">
+        <div class="section-head"><p class="kicker">Visual Examples</p><h2>图例画廊</h2><p>下面这些不是外部截图，而是为了帮助你快速理解概念而制作的本地图例。后面独立成仓库时，它们也可以继续保留。</p></div>
+        <div class="diagram-grid"><article class="diagram-card"><img src="assets/diagram-hierarchy.svg" alt="层级图例" /><div class="card-body"><h3>层级图例</h3><p>看一个页面时，先判断谁最重要。</p></div></article><article class="diagram-card"><img src="assets/diagram-button-variants.svg" alt="按钮变体" /><div class="card-body"><h3>按钮变体</h3><p>建立 primary / secondary / destructive / loading 的意识。</p></div></article><article class="diagram-card"><img src="assets/diagram-form-anatomy.svg" alt="表单单元" /><div class="card-body"><h3>表单单元</h3><p>理解 label / help text / validation 是一个整体。</p></div></article><article class="diagram-card"><img src="assets/diagram-dialog-anatomy.svg" alt="弹窗结构" /><div class="card-body"><h3>弹窗结构</h3><p>学会区分什么时候该打断用户。</p></div></article><article class="diagram-card"><img src="assets/diagram-table-states.svg" alt="表格状态" /><div class="card-body"><h3>表格状态</h3><p>高密度信息的秩序感主要来自结构与状态。</p></div></article><article class="diagram-card"><img src="assets/diagram-product-vs-marketing.svg" alt="产品页 vs 展示页" /><div class="card-body"><h3>产品页 vs 展示页</h3><p>学会区分效率型页面与吸引型页面。</p></div></article><article class="diagram-card"><img src="assets/diagram-feedback-states.svg" alt="反馈状态" /><div class="card-body"><h3>反馈状态</h3><p>空态、Toast、错误态、Skeleton 都是系统语言。</p></div></article><article class="diagram-card"><img src="assets/diagram-empty-state.svg" alt="空状态图例" /><div class="card-body"><h3>空状态图例</h3><p>帮助你理解“为什么为空”与“接下来做什么”。</p></div></article><article class="diagram-card"><img src="assets/diagram-command-palette.svg" alt="搜索与命令图例" /><div class="card-body"><h3>搜索与命令图例</h3><p>统一搜索、跳转与执行动作的高级入口。</p></div></article><article class="diagram-card"><img src="assets/diagram-navigation-layout.svg" alt="导航结构图例" /><div class="card-body"><h3>导航结构图例</h3><p>真正成熟的产品感，很多时候来自骨架清楚。</p></div></article><article class="diagram-card"><img src="assets/diagram-card-dashboard.svg" alt="卡片与仪表块图例" /><div class="card-body"><h3>卡片与仪表块图例</h3><p>理解 Dashboard 信息块为什么难在比较性与节奏。</p></div></article><article class="diagram-card"><img src="assets/diagram-filter-bar.svg" alt="控制栏图例" /><div class="card-body"><h3>控制栏图例</h3><p>Search、Filter、Sort、Pagination 如何协作。</p></div></article><article class="diagram-card"><img src="assets/diagram-date-time.svg" alt="日期时间图例" /><div class="card-body"><h3>日期时间图例</h3><p>日期选择最难的从来不只是弹个日历。</p></div></article></div>
+      </section>
+
+      <section class="section-block" id="libraries">
+        <div class="section-head"><p class="kicker">Library Landscape</p><h2>UI 库地图</h2><p>先知道库的分工，再决定每一类应该怎么学。不要把所有库混成一个“灵感池”。</p></div>
+        <section class="section-block"><div class="section-head"><p class="kicker">Library Map</p><h2>现代产品组件路线</h2></div><div class="library-grid"><article class="library-card">
+      <img src="assets/shadcn-ui.png" alt="shadcn/ui preview" />
+      <div class="card-body">
+        <div class="eyebrow">Open code / Tailwind / Radix</div>
+        <h3>shadcn/ui</h3>
+        <p class="style">中性、克制、现代产品感</p>
+        <p>做自己的设计系统起点；理解现代 Web 产品组件的默认长相</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Button、Input、Dialog、Sheet、Table、Tabs、Sidebar、Command</p>
+        <a class="button-link" href="https://ui.shadcn.com/docs/components" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/radix-ui.png" alt="Radix UI preview" />
+      <div class="card-body">
+        <div class="eyebrow">Unstyled primitives / Accessibility first</div>
+        <h3>Radix UI</h3>
+        <p class="style">几乎无视觉，专注交互骨架</p>
+        <p>理解弹窗、菜单、Popover、Tabs、Select 这些组件的本质结构</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Dialog、Dropdown Menu、Popover、Tabs、Tooltip、Select</p>
+        <a class="button-link" href="https://www.radix-ui.com/primitives/docs/overview/introduction" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/origin-ui.png" alt="Origin UI preview" />
+      <div class="card-body">
+        <div class="eyebrow">Base UI / modern React</div>
+        <h3>Origin UI</h3>
+        <p class="style">比 shadcn 稍微更成品、更细腻</p>
+        <p>看“同样是现代极简产品风，还能怎么做更精致”</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Date Picker、Command、Sheet、Input Group、Table、Tabs</p>
+        <a class="button-link" href="https://originui.com/" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/heroui.jpg" alt="HeroUI preview" />
+      <div class="card-body">
+        <div class="eyebrow">Tailwind v4 / React Aria</div>
+        <h3>HeroUI</h3>
+        <p class="style">漂亮、现代、默认完成度高</p>
+        <p>快速看大量组件的成品形态和分组方式</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Button、Card、Listbox、Date Picker、Alert Dialog、Progress</p>
+        <a class="button-link" href="https://heroui.com/docs/react/components" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/chakra-ui.png" alt="Chakra UI preview" />
+      <div class="card-body">
+        <div class="eyebrow">Styled React components / token-driven</div>
+        <h3>Chakra UI</h3>
+        <p class="style">清晰、可读、学习成本低</p>
+        <p>系统学习变体、尺寸、状态、可访问性</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Button、Input、Card、Drawer、Menu、Tabs、Toast</p>
+        <a class="button-link" href="https://chakra-ui.com/docs/components/concepts/overview" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/mantine.png" alt="Mantine preview" />
+      <div class="card-body">
+        <div class="eyebrow">React components + hooks</div>
+        <h3>Mantine</h3>
+        <p class="style">成熟产品风，覆盖全</p>
+        <p>建立“产品里到底常见哪些组件”的完整脑图</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 AppShell、Stepper、Date/Time、Notification、Table、Combobox</p>
+        <a class="button-link" href="https://mantine.dev/core/package/" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article></div></section><section class="section-block"><div class="section-head"><p class="kicker">Library Map</p><h2>成熟企业产品路线</h2></div><div class="library-grid"><article class="library-card">
+      <img src="assets/mui.jpg" alt="MUI preview" />
+      <div class="card-body">
+        <div class="eyebrow">Material Design / React</div>
+        <h3>MUI</h3>
+        <p class="style">标准化、成熟、大厂感</p>
+        <p>建立“工业级标准组件”认知，尤其后台和复杂表单</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Data Grid、Dialog、Autocomplete、Tabs、Drawer、Form 系列</p>
+        <a class="button-link" href="https://mui.com/material-ui/getting-started/" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/joy-ui.png" alt="Joy UI preview" />
+      <div class="card-body">
+        <div class="eyebrow">MUI family / design-token oriented</div>
+        <h3>Joy UI</h3>
+        <p class="style">比 Material UI 更轻、更柔和、更现代</p>
+        <p>看“成熟体系下，非 Material 风格的现代组件”</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Button、Card、Chip、Sheet、Typography、Color inversion</p>
+        <a class="button-link" href="https://mui.com/joy-ui/getting-started/" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/ant-design.png" alt="Ant Design preview" />
+      <div class="card-body">
+        <div class="eyebrow">Enterprise React design system</div>
+        <h3>Ant Design</h3>
+        <p class="style">业务密度高、后台感强</p>
+        <p>学习复杂业务型组件、表格、表单、状态反馈</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Table、Form、DatePicker、Steps、Tabs、Empty、Result</p>
+        <a class="button-link" href="https://ant.design/components/overview/" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article></div></section><section class="section-block"><div class="section-head"><p class="kicker">Library Map</p><h2>展示 / 动效灵感路线</h2></div><div class="library-grid"><article class="library-card">
+      <img src="assets/magic-ui.png" alt="Magic UI preview" />
+      <div class="card-body">
+        <div class="eyebrow">Tailwind / animation-heavy</div>
+        <h3>Magic UI</h3>
+        <p class="style">炫、快、展示型、动效驱动</p>
+        <p>学习营销页、展示型组件、视觉吸引力</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Bento Grid、Border Beam、Shimmer Button、Animated Text、Warp Background</p>
+        <a class="button-link" href="https://magicui.design/docs/components" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/aceternity-ui.png" alt="Aceternity UI preview" />
+      <div class="card-body">
+        <div class="eyebrow">Tailwind / Framer Motion</div>
+        <h3>Aceternity UI</h3>
+        <p class="style">强视觉、landing page 友好</p>
+        <p>看 Hero section、feature section、视觉动效卡片</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Hero、Spotlight、Animated Cards、Sections、Buttons</p>
+        <a class="button-link" href="https://ui.aceternity.com/" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article></div></section><section class="section-block"><div class="section-head"><p class="kicker">Library Map</p><h2>设计教科书 / 参考系</h2></div><div class="library-grid"><article class="library-card">
+      <img src="assets/material-3.png" alt="Material Design 3 preview" />
+      <div class="card-body">
+        <div class="eyebrow">Design guideline + component spec</div>
+        <h3>Material Design 3</h3>
+        <p class="style">规范化、系统化、规则清晰</p>
+        <p>学习组件 anatomy、状态、可用性规范与组件目的</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Buttons、Cards、Dialogs、Navigation、Search、Text Fields</p>
+        <a class="button-link" href="https://m3.material.io/components" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/apple-hig.jpg" alt="Apple HIG preview" />
+      <div class="card-body">
+        <div class="eyebrow">Human Interface Guidelines</div>
+        <h3>Apple HIG</h3>
+        <p class="style">克制、自然、平台一致性极强</p>
+        <p>学习平台感、层级、留白、系统组件的克制感</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Navigation、Selection/Input、Presentation、Status</p>
+        <a class="button-link" href="https://developer.apple.com/design/human-interface-guidelines/components" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/atlassian-design.png" alt="Atlassian Design System preview" />
+      <div class="card-body">
+        <div class="eyebrow">Design system + tokens + primitives</div>
+        <h3>Atlassian Design System</h3>
+        <p class="style">产品化、协作工具风、结构非常稳</p>
+        <p>学大型 SaaS 产品的结构、反馈、布局与文档写法</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Page、Modal Dialog、Inline Message、Table、Primitives</p>
+        <a class="button-link" href="https://atlassian.design/components" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/carbon.png" alt="Carbon Design System preview" />
+      <div class="card-body">
+        <div class="eyebrow">IBM open-source design system</div>
+        <h3>Carbon Design System</h3>
+        <p class="style">理性、企业级、结构严谨</p>
+        <p>学复杂企业产品的组件体系和信息表达</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Data Table、Notification、Structured List、Content blocks</p>
+        <a class="button-link" href="https://carbondesignsystem.com/components/overview/components/" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article><article class="library-card">
+      <img src="assets/shopify-polaris.png" alt="Shopify Polaris preview" />
+      <div class="card-body">
+        <div class="eyebrow">Commerce design system</div>
+        <h3>Shopify Polaris</h3>
+        <p class="style">清晰、商业产品感、运营后台友好</p>
+        <p>学习电商后台、运营工具、表单与列表设计</p>
+        <p class="focus"><strong>浏览重点：</strong>重点看 Card、Badge、Index Table、Filters、Empty state、Resource list</p>
+        <a class="button-link" href="https://polaris.shopify.com/" target="_blank" rel="noreferrer">官方文档</a>
+      </div>
+    </article></div></section>
+      </section>
+
+      <section class="section-block" id="principles">
+        <div class="section-head"><p class="kicker">Foundations</p><h2>基础原则</h2><p>如果你只背库名，不建立原则，最后只会停留在“看过”。下面这些原则，决定你能不能真正把 UI 看懂。</p></div>
+        <div class="grid3">
+          <article class="info-card"><h3>层级</h3><ul><li>先看哪里？先点哪里？</li><li>主标题、主按钮、辅助信息一定要有明显重量差。</li></ul></article>
+          <article class="info-card"><h3>间距与节奏</h3><ul><li>高级感常来自稳定节奏。</li><li>卡片内部间距应小于卡片之间间距。</li></ul></article>
+          <article class="info-card"><h3>文字系统</h3><ul><li>标题、正文、标签、说明必须分角色。</li><li>没有 typography system，页面就容易散。</li></ul></article>
+          <article class="info-card"><h3>颜色与对比</h3><ul><li>颜色首先服务信息，其次服务风格。</li><li>状态色、主色、文本对比要稳定。</li></ul></article>
+          <article class="info-card"><h3>状态</h3><ul><li>hover / focus / loading / empty / error 都必须考虑。</li><li>成熟设计不是静态图，而是状态系统。</li></ul></article>
+          <article class="info-card"><h3>密度与结构</h3><ul><li>产品 UI 强调效率，展示 UI 强调吸引。</li><li>导航与骨架决定用户是否迷路。</li></ul></article>
+        </div>
+      </section>
+
+      <section class="section-block" id="components">
+        <div class="section-head"><p class="kicker">Components & Interaction</p><h2>组件与高级交互</h2><p>学习组件时，永远同时看：作用、变体、状态、错误、适用场景。学习高级交互时，永远问：它是不是让用户更快、更稳、更少打断。</p></div>
+        <div class="grid2">
+          <article class="info-card"><h3>最该优先研究的组件</h3><ul><li>Button / CTA</li><li>Input / Form</li><li>Select / Search / Command</li><li>Card / List / Table</li><li>Dialog / Drawer / Popover</li><li>Tabs / Sidebar / Navigation</li><li>Toast / Alert / Empty / Skeleton</li></ul></article>
+          <article class="info-card"><h3>最该优先研究的高级交互</h3><ul><li>Command Palette</li><li>Keyboard Shortcuts</li><li>Inline Edit</li><li>Undo / Redo</li><li>Optimistic UI</li><li>Skeleton / Progressive Loading</li></ul></article>
+        </div>
+        <div class="callout" style="margin-top:18px;">一个非常实用的判断标准：<strong>如果某个高级交互不能让人更快、更清楚、更有掌控感，它多半只是噱头。</strong></div>
+      </section>
+
+
+      <section class="section-block" id="atlas">
+        <div class="section-head"><p class="kicker">Deep Dive Atlas</p><h2>组件图鉴深挖</h2><p>如果前面的内容像“课程总览”，这一节就是四个最关键组件的深挖入口。每篇都不是简单截图集合，而是围绕用途、变体、状态、常见错误、横向对比和官方直达链接来组织。</p></div>
+        <div class="gh-grid">
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Button 图鉴</h3><p class="style">优先级、语气、危险操作、loading</p><p>学会区分 primary / secondary / ghost / destructive / icon button，并理解按钮重量为什么决定页面层级。</p><a class="ghost-link" href="components/button-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/components/button" target="_blank" rel="noreferrer">shadcn/ui Button</a> · <a class="ghost-link" href="https://chakra-ui.com/docs/components/button" target="_blank" rel="noreferrer">Chakra Button</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Form 图鉴</h3><p class="style">输入、校验、帮助信息、错误恢复</p><p>把表单当成一套信息系统，而不只是很多输入框。重点看 label、description、validation 何时出现。</p><a class="ghost-link" href="components/form-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/forms" target="_blank" rel="noreferrer">shadcn/ui Forms</a> · <a class="ghost-link" href="https://ant.design/components/form/" target="_blank" rel="noreferrer">Ant Design Form</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Dialog 图鉴</h3><p class="style">打断、确认、聚焦、退出路径</p><p>最适合理解 dialog / drawer / page / toast / tooltip 的职责边界。一个成熟产品非常在意这一层。</p><a class="ghost-link" href="components/dialog-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://www.radix-ui.com/primitives/docs/components/dialog" target="_blank" rel="noreferrer">Radix Dialog</a> · <a class="ghost-link" href="https://mui.com/material-ui/react-dialog/" target="_blank" rel="noreferrer">MUI Dialog</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Table 图鉴</h3><p class="style">高密度信息、筛选、排序、空状态</p><p>复杂产品 UI 的真正难点常常在表格、列表和数据展示。这里重点补“秩序感”与“状态感”。</p><a class="ghost-link" href="components/table-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ant.design/components/table/" target="_blank" rel="noreferrer">Ant Design Table</a> · <a class="ghost-link" href="https://mui.com/material-ui/react-table/" target="_blank" rel="noreferrer">MUI Table</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Empty State 图鉴</h3><p class="style">状态说明、引导、下一步动作</p><p>重点补“没有内容时系统该怎么说话”。这是很多资料最容易忽略、但非常影响完成度的一层。</p><a class="ghost-link" href="components/empty-state-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/components/radix/empty" target="_blank" rel="noreferrer">shadcn/ui Empty</a> · <a class="ghost-link" href="https://ant.design/components/empty/" target="_blank" rel="noreferrer">Ant Design Empty</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Search / Command 图鉴</h3><p class="style">搜索、过滤、选择、命令入口</p><p>学会区分 search、filter、select、command 的职责，这一步会直接提升你对高级产品交互的理解。</p><a class="ghost-link" href="components/search-command-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/components/radix/command" target="_blank" rel="noreferrer">shadcn/ui Command</a> · <a class="ghost-link" href="https://m3.material.io/components/search" target="_blank" rel="noreferrer">Material Search</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Navigation 图鉴</h3><p class="style">Sidebar、Tabs、Drawer、页面骨架</p><p>真正成熟的产品感，很多时候来自结构清楚。这里重点补导航层级和页面骨架的认知。</p><a class="ghost-link" href="components/navigation-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/components/radix/sidebar" target="_blank" rel="noreferrer">shadcn/ui Sidebar</a> · <a class="ghost-link" href="https://atlassian.design/components/side-navigation" target="_blank" rel="noreferrer">Atlassian Navigation</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Feedback 图鉴</h3><p class="style">Toast、Alert、Skeleton、Notification</p><p>一个成熟产品不是只会显示内容，它还必须会“说话”：成功怎么说、失败怎么说、等待怎么说。</p><a class="ghost-link" href="components/feedback-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/components/radix/toast" target="_blank" rel="noreferrer">shadcn/ui Toast</a> · <a class="ghost-link" href="https://mui.com/material-ui/react-snackbar/" target="_blank" rel="noreferrer">MUI Snackbar</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Card / Dashboard 图鉴</h3><p class="style">信息分组、比较性、首页节奏</p><p>重点补卡片为什么不仅是视觉容器，也是 Dashboard 里最重要的信息组织单元。</p><a class="ghost-link" href="components/card-dashboard-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/components/radix/card" target="_blank" rel="noreferrer">shadcn/ui Card</a> · <a class="ghost-link" href="https://mui.com/material-ui/react-card/" target="_blank" rel="noreferrer">MUI Card</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Filter / Sort / Pagination 图鉴</h3><p class="style">复杂列表页控制栏</p><p>很多后台产品的效率感都来自控制栏，而不是表格本身。这里重点补“结果控制”这一层。</p><a class="ghost-link" href="components/filter-sort-pagination-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/components/radix/pagination" target="_blank" rel="noreferrer">shadcn/ui Pagination</a> · <a class="ghost-link" href="https://ant.design/components/pagination/" target="_blank" rel="noreferrer">Ant Pagination</a></article>
+          <article class="gh-card"><div class="eyebrow">Component Atlas</div><h3>Date / Time 图鉴</h3><p class="style">日期、区间、时间、时区</p><p>日期时间组件非常容易被低估，但它往往是高风险输入控件。这里重点补格式、区间、快捷范围和业务限制。</p><a class="ghost-link" href="components/date-time-atlas.md">本地深挖文档</a><br/><a class="ghost-link" href="https://ui.shadcn.com/docs/components/radix/date-picker" target="_blank" rel="noreferrer">shadcn/ui Date Picker</a> · <a class="ghost-link" href="https://mui.com/x/react-date-pickers/date-picker/" target="_blank" rel="noreferrer">MUI X Date Picker</a></article>
+
+        </div>
+      </section>
+
+      <section class="section-block" id="github">
+        <div class="section-head"><p class="kicker">GitHub Research</p><h2>GitHub 调研：值得长期学习的文档与最佳实践</h2><p>这部分是你额外要求我补的。重点不是“又多几个链接”，而是把 GitHub 上那些能教你组织知识、维护设计系统、做审查和质量保障的仓库收进来。</p></div>
+        <div class="gh-grid"><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>awesome-design-systems</h3><p class="style">设计系统案例池</p><p>用统一维度比较 design system，适合做“参考系地图”。</p><a class="ghost-link" href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>design-resources-for-developers</h3><p class="style">资源生态总表</p><p>提醒你 UI 学习不只看组件，还要看字体、图标、模板、灵感和设计资源。</p><a class="ghost-link" href="https://github.com/bradtraversy/design-resources-for-developers" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>awesome-ui</h3><p class="style">学习路径索引</p><p>把 principles、patterns、techniques、tools 串成一条路线。</p><a class="ghost-link" href="https://github.com/Edovalm/awesome-ui" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>design-systems-diary</h3><p class="style">实践笔记仓库</p><p>适合模仿成“持续追加”的长期知识库。</p><a class="ghost-link" href="https://github.com/ChrisUser/design-systems-diary" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>Thinkmill design-system</h3><p class="style">方法论</p><p>强调 terminology、tokens、theme、packages、components 的边界。</p><a class="ghost-link" href="https://github.com/Thinkmill/design-system" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>Storybook Design System</h3><p class="style">组件工程实践</p><p>代码、文档、预览、视觉回归一体化。</p><a class="ghost-link" href="https://github.com/storybookjs/design-system" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>Primer React</h3><p class="style">真实大规模系统</p><p>GitHub 自己的组件系统，适合理解长期维护与贡献流程。</p><a class="ghost-link" href="https://github.com/primer/react" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>accessibility-resources</h3><p class="style">可访问性入口</p><p>补齐法规、工具、检查清单与读屏相关知识。</p><a class="ghost-link" href="https://github.com/ediblecode/accessibility-resources" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>Checklists</h3><p class="style">审查清单</p><p>把“懂 UI”转化为“会检查 UI”。</p><a class="ghost-link" href="https://github.com/SteveBarnett/Checklists" target="_blank" rel="noreferrer">打开仓库</a></article><article class="gh-card"><div class="eyebrow">GitHub Research</div><h3>UI testing best practices</h3><p class="style">质量保障</p><p>把界面学习延伸到测试策略和质量验证。</p><a class="ghost-link" href="https://github.com/NoriSte/ui-testing-best-practices" target="_blank" rel="noreferrer">打开仓库</a></article></div>
+        <div class="callout" style="margin-top:18px;">综合这些 GitHub 仓库，最重要的结论是：<strong>一个真正长期有价值的 UI 学习仓库，应该同时具备地图、手册、图例、清单、来源</strong>。</div>
+      </section>
+
+      <section class="section-block" id="sources">
+        <div class="section-head"><p class="kicker">References</p><h2>来源与归档</h2><p>为了后面独立成仓库，这里保留了外部来源和本地归档入口。你可以继续扩写，也可以把这些来源作为 repo 的 references 层。</p></div>
+        <table>
+          <thead><tr><th>来源名</th><th>类型</th><th>价值</th><th>链接</th></tr></thead>
+          <tbody><tr><td>shadcn/ui</td><td>Official</td><td>做自己的设计系统起点；理解现代 Web 产品组件的默认长相</td><td><a href="https://ui.shadcn.com/docs/components" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Radix UI</td><td>Official</td><td>理解弹窗、菜单、Popover、Tabs、Select 这些组件的本质结构</td><td><a href="https://www.radix-ui.com/primitives/docs/overview/introduction" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Origin UI</td><td>Official</td><td>看“同样是现代极简产品风，还能怎么做更精致”</td><td><a href="https://originui.com/" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>HeroUI</td><td>Official</td><td>快速看大量组件的成品形态和分组方式</td><td><a href="https://heroui.com/docs/react/components" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Chakra UI</td><td>Official</td><td>系统学习变体、尺寸、状态、可访问性</td><td><a href="https://chakra-ui.com/docs/components/concepts/overview" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Mantine</td><td>Official</td><td>建立“产品里到底常见哪些组件”的完整脑图</td><td><a href="https://mantine.dev/core/package/" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>MUI</td><td>Official</td><td>建立“工业级标准组件”认知，尤其后台和复杂表单</td><td><a href="https://mui.com/material-ui/getting-started/" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Joy UI</td><td>Official</td><td>看“成熟体系下，非 Material 风格的现代组件”</td><td><a href="https://mui.com/joy-ui/getting-started/" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Ant Design</td><td>Official</td><td>学习复杂业务型组件、表格、表单、状态反馈</td><td><a href="https://ant.design/components/overview/" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Magic UI</td><td>Official</td><td>学习营销页、展示型组件、视觉吸引力</td><td><a href="https://magicui.design/docs/components" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Aceternity UI</td><td>Official</td><td>看 Hero section、feature section、视觉动效卡片</td><td><a href="https://ui.aceternity.com/" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Material Design 3</td><td>Official</td><td>学习组件 anatomy、状态、可用性规范与组件目的</td><td><a href="https://m3.material.io/components" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Apple HIG</td><td>Official</td><td>学习平台感、层级、留白、系统组件的克制感</td><td><a href="https://developer.apple.com/design/human-interface-guidelines/components" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Atlassian Design System</td><td>Official</td><td>学大型 SaaS 产品的结构、反馈、布局与文档写法</td><td><a href="https://atlassian.design/components" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Carbon Design System</td><td>Official</td><td>学复杂企业产品的组件体系和信息表达</td><td><a href="https://carbondesignsystem.com/components/overview/components/" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>Shopify Polaris</td><td>Official</td><td>学习电商后台、运营工具、表单与列表设计</td><td><a href="https://polaris.shopify.com/" target="_blank" rel="noreferrer">外部链接</a></td></tr><tr><td>awesome-design-systems</td><td>GitHub</td><td>收录大量公开 design system，是找参考系和案例库的最佳入口之一。</td><td><a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/alexpate-awesome-design-systems.md">本地归档</a></td></tr><tr><td>design-resources-for-developers</td><td>GitHub</td><td>把 UI kits、颜色、图标、模板、组件库、灵感站等开发者常用资源集中整理。</td><td><a href="https://github.com/bradtraversy/design-resources-for-developers" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/bradtraversy-design-resources-for-developers.md">本地归档</a></td></tr><tr><td>Checklists</td><td>GitHub</td><td>提醒我们从 UX 和 accessibility 的角度做界面审查，适合做交付前检查。</td><td><a href="https://github.com/SteveBarnett/Checklists" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/stevebarnett-checklists.md">本地归档</a></td></tr><tr><td>Thinkmill design-system</td><td>GitHub</td><td>强调 design system 是“文化与协作的产物”，适合理解设计系统的组织方法。</td><td><a href="https://github.com/Thinkmill/design-system" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/thinkmill-design-system.md">本地归档</a></td></tr><tr><td>design-systems-diary</td><td>GitHub</td><td>把颜色、标准、可访问性、动画、文档、维护、反馈、最佳实践都串起来，适合系统学习。</td><td><a href="https://github.com/ChrisUser/design-systems-diary" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/chrisuser-design-systems-diary.md">本地归档</a></td></tr><tr><td>accessibility-resources</td><td>GitHub</td><td>收集可访问性法规、工具、检查清单、书籍、课程与技术文章，是补 a11y 的好入口。</td><td><a href="https://github.com/ediblecode/accessibility-resources" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/ediblecode-accessibility-resources.md">本地归档</a></td></tr><tr><td>ui-testing-best-practices</td><td>GitHub</td><td>从测试策略、工具、案例和高级实践解释 UI 测试，适合把“界面质量”纳入设计学习。</td><td><a href="https://github.com/NoriSte/ui-testing-best-practices" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/noriste-ui-testing-best-practices.md">本地归档</a></td></tr><tr><td>awesome-ui</td><td>GitHub</td><td>把 principles、books、articles、patterns、techniques、tools 串成一份 UI 学习导航。</td><td><a href="https://github.com/Edovalm/awesome-ui" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/edovalm-awesome-ui.md">本地归档</a></td></tr><tr><td>storybook design-system</td><td>GitHub</td><td>展示如何“在公开仓库里维护设计系统”，并强调 Storybook、视觉回归和打包分发。</td><td><a href="https://github.com/storybookjs/design-system" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/storybookjs-design-system.md">本地归档</a></td></tr><tr><td>Primer React</td><td>GitHub</td><td>GitHub 自己的设计系统实现，适合理解真实大规模产品如何组织组件库。</td><td><a href="https://github.com/primer/react" target="_blank" rel="noreferrer">仓库</a> · <a href="sources/github/primer-react.md">本地归档</a></td></tr></tbody>
+        </table>
+        <h3 style="margin-top:28px;">本地归档的 GitHub 原文</h3>
+        <ul class="archive-list"><li><a href="sources/github/alexpate-awesome-design-systems.md">awesome-design-systems</a></li><li><a href="sources/github/bradtraversy-design-resources-for-developers.md">design-resources-for-developers</a></li><li><a href="sources/github/stevebarnett-checklists.md">Checklists</a></li><li><a href="sources/github/thinkmill-design-system.md">Thinkmill design-system</a></li><li><a href="sources/github/chrisuser-design-systems-diary.md">design-systems-diary</a></li><li><a href="sources/github/ediblecode-accessibility-resources.md">accessibility-resources</a></li><li><a href="sources/github/noriste-ui-testing-best-practices.md">ui-testing-best-practices</a></li><li><a href="sources/github/edovalm-awesome-ui.md">awesome-ui</a></li><li><a href="sources/github/storybookjs-design-system.md">storybook design-system</a></li><li><a href="sources/github/primer-react.md">Primer React</a></li></ul>
+        <p class="footer-note">同步阅读文件：<a href="00-ui-complete-guide.md">完整 Markdown 手册</a> · <a href="05-github-research-summary.md">GitHub 调研总结</a> · <a href="06-best-practices-from-github.md">最佳实践总结</a> · <a href="07-reference-sources.md">来源总表</a></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

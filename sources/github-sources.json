@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "alexpate-awesome-design-systems",
+    "name": "awesome-design-systems",
+    "url": "https://github.com/alexpate/awesome-design-systems",
+    "raw": "https://raw.githubusercontent.com/alexpate/awesome-design-systems/master/README.md",
+    "why": "收录大量公开 design system，是找参考系和案例库的最佳入口之一。"
+  },
+  {
+    "slug": "bradtraversy-design-resources-for-developers",
+    "name": "design-resources-for-developers",
+    "url": "https://github.com/bradtraversy/design-resources-for-developers",
+    "raw": "https://raw.githubusercontent.com/bradtraversy/design-resources-for-developers/master/readme.md",
+    "why": "把 UI kits、颜色、图标、模板、组件库、灵感站等开发者常用资源集中整理。"
+  },
+  {
+    "slug": "stevebarnett-checklists",
+    "name": "Checklists",
+    "url": "https://github.com/SteveBarnett/Checklists",
+    "raw": "https://raw.githubusercontent.com/SteveBarnett/Checklists/master/README.md",
+    "why": "提醒我们从 UX 和 accessibility 的角度做界面审查，适合做交付前检查。"
+  },
+  {
+    "slug": "thinkmill-design-system",
+    "name": "Thinkmill design-system",
+    "url": "https://github.com/Thinkmill/design-system",
+    "raw": "https://raw.githubusercontent.com/Thinkmill/design-system/master/README.md",
+    "why": "强调 design system 是“文化与协作的产物”，适合理解设计系统的组织方法。"
+  },
+  {
+    "slug": "chrisuser-design-systems-diary",
+    "name": "design-systems-diary",
+    "url": "https://github.com/ChrisUser/design-systems-diary",
+    "raw": "https://raw.githubusercontent.com/ChrisUser/design-systems-diary/master/README.md",
+    "why": "把颜色、标准、可访问性、动画、文档、维护、反馈、最佳实践都串起来，适合系统学习。"
+  },
+  {
+    "slug": "ediblecode-accessibility-resources",
+    "name": "accessibility-resources",
+    "url": "https://github.com/ediblecode/accessibility-resources",
+    "raw": "https://raw.githubusercontent.com/ediblecode/accessibility-resources/master/README.md",
+    "why": "收集可访问性法规、工具、检查清单、书籍、课程与技术文章，是补 a11y 的好入口。"
+  },
+  {
+    "slug": "noriste-ui-testing-best-practices",
+    "name": "ui-testing-best-practices",
+    "url": "https://github.com/NoriSte/ui-testing-best-practices",
+    "raw": "https://raw.githubusercontent.com/NoriSte/ui-testing-best-practices/master/README.md",
+    "why": "从测试策略、工具、案例和高级实践解释 UI 测试，适合把“界面质量”纳入设计学习。"
+  },
+  {
+    "slug": "edovalm-awesome-ui",
+    "name": "awesome-ui",
+    "url": "https://github.com/Edovalm/awesome-ui",
+    "raw": "https://raw.githubusercontent.com/Edovalm/awesome-ui/master/README.md",
+    "why": "把 principles、books、articles、patterns、techniques、tools 串成一份 UI 学习导航。"
+  },
+  {
+    "slug": "storybookjs-design-system",
+    "name": "storybook design-system",
+    "url": "https://github.com/storybookjs/design-system",
+    "raw": "https://raw.githubusercontent.com/storybookjs/design-system/master/README.md",
+    "why": "展示如何“在公开仓库里维护设计系统”，并强调 Storybook、视觉回归和打包分发。"
+  },
+  {
+    "slug": "primer-react",
+    "name": "Primer React",
+    "url": "https://github.com/primer/react",
+    "raw": "https://raw.githubusercontent.com/primer/react/main/README.md",
+    "why": "GitHub 自己的设计系统实现，适合理解真实大规模产品如何组织组件库。"
+  }
+]

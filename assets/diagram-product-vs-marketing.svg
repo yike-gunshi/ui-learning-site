@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" fill="none">
+<rect width="1280" height="760" rx="32" fill="#0D1323"/>
+<text x="72" y="96" fill="#F3F6FF" font-size="44" font-family="Arial" font-weight="700">Product UI vs Marketing UI / 产品页与展示页</text>
+<text x="72" y="136" fill="#93A8D2" font-size="22" font-family="Arial">你最需要学会的一件事：区分“效率型页面”和“吸引型页面”。</text>
+<rect x="72" y="196" width="540" height="468" rx="28" fill="#111C34" stroke="#2B3A63"/>
+<text x="108" y="248" fill="#DFF2FF" font-size="30" font-family="Arial" font-weight="700">Product / SaaS UI</text>
+<text x="108" y="286" fill="#9EB0D6" font-size="20" font-family="Arial">目标：清楚、稳定、高效、可操作</text>
+<rect x="108" y="326" width="188" height="50" rx="14" fill="#16233F"/><rect x="314" y="326" width="188" height="50" rx="14" fill="#16233F"/>
+<rect x="108" y="398" width="468" height="52" rx="14" fill="#0F182B"/><rect x="108" y="464" width="468" height="52" rx="14" fill="#14213C"/><rect x="108" y="530" width="468" height="52" rx="14" fill="#0F182B"/>
+<text x="108" y="622" fill="#B7C7E8" font-size="20" font-family="Arial">关键词：结构稳定、信息密度、状态清楚、少而有效的强调</text>
+<rect x="668" y="196" width="540" height="468" rx="28" fill="#171327" stroke="#45305F"/>
+<text x="704" y="248" fill="#FFE7F5" font-size="30" font-family="Arial" font-weight="700">Marketing / Landing UI</text>
+<text x="704" y="286" fill="#D0B7DD" font-size="20" font-family="Arial">目标：吸引注意、表达气质、创造记忆点</text>
+<rect x="704" y="324" width="468" height="150" rx="24" fill="url(#g1)"/>
+<rect x="704" y="500" width="220" height="54" rx="16" fill="#F6EFFF"/><text x="770" y="535" fill="#251931" font-size="24" font-family="Arial" font-weight="700">Get started</text>
+<rect x="948" y="500" width="224" height="54" rx="16" fill="#261F3C" stroke="#59457F"/><text x="1016" y="535" fill="#E8DBFF" font-size="24" font-family="Arial">Watch demo</text>
+<text x="704" y="622" fill="#DCCAE7" font-size="20" font-family="Arial">关键词：视觉张力、hero、对比、情绪、记忆点，但不适合照搬到后台</text>
+<defs><linearGradient id="g1" x1="704" y1="324" x2="1172" y2="474" gradientUnits="userSpaceOnUse"><stop stop-color="#5A3DFF"/><stop offset="1" stop-color="#F06292"/></linearGradient></defs>
+</svg>

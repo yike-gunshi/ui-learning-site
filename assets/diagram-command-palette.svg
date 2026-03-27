@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+<rect width="1200" height="760" rx="32" fill="#0E1322"/>
+<rect width="1200" height="760" fill="#0A1020" opacity="0.55"/>
+<text x="72" y="92" fill="#F4F7FF" font-size="44" font-family="Arial" font-weight="700">Command Palette / 搜索与命令图例</text>
+<rect x="260" y="150" width="680" height="440" rx="28" fill="#111C34" stroke="#30456E"/>
+<rect x="300" y="190" width="600" height="70" rx="18" fill="#16233F" stroke="#3F5A8F"/>
+<text x="336" y="235" fill="#DDE7FF" font-size="26" font-family="Arial">Search projects, pages, or commands…</text>
+<text x="842" y="235" fill="#90A7D6" font-size="20" font-family="Arial">⌘K</text>
+<rect x="300" y="292" width="600" height="70" rx="16" fill="#152340"/>
+<text x="336" y="335" fill="#F5F7FF" font-size="24" font-family="Arial" font-weight="700">Open settings</text>
+<text x="760" y="335" fill="#AFC0E5" font-size="18" font-family="Arial">Jump to page</text>
+<rect x="300" y="372" width="600" height="70" rx="16" fill="#10192D"/>
+<text x="336" y="415" fill="#DCE7FF" font-size="24" font-family="Arial">Invite teammate</text>
+<text x="748" y="415" fill="#AFC0E5" font-size="18" font-family="Arial">Run action</text>
+<rect x="300" y="452" width="600" height="70" rx="16" fill="#10192D"/>
+<text x="336" y="495" fill="#DCE7FF" font-size="24" font-family="Arial">Project / Growth dashboard</text>
+<text x="742" y="495" fill="#AFC0E5" font-size="18" font-family="Arial">Result</text>
+<path d="M956 225 C1010 225 1040 225 1090 225" stroke="#82B3FF" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="930" y="185" fill="#82B3FF" font-size="22" font-family="Arial">入口快捷键</text>
+<path d="M956 335 C1010 335 1040 335 1090 335" stroke="#A6FFD3" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="940" y="343" fill="#A6FFD3" font-size="22" font-family="Arial">跳转类结果</text>
+<path d="M956 415 C1010 415 1040 415 1090 415" stroke="#FFC98A" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="946" y="423" fill="#FFC98A" font-size="22" font-family="Arial">执行类结果</text>
+<text x="72" y="680" fill="#AFC0E5" font-size="22" font-family="Arial">Command Palette 最有价值的地方：统一搜索、导航与动作入口，减少来回找按钮。</text>
+</svg>

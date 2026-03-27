@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" fill="none">
+<rect width="1280" height="760" rx="32" fill="#0E1425"/>
+<text x="72" y="92" fill="#F4F7FF" font-size="44" font-family="Arial" font-weight="700">Navigation Layout / 导航结构图例</text>
+<text x="72" y="132" fill="#96A9D1" font-size="22" font-family="Arial">真正成熟的产品感，很多时候来自导航骨架清楚，而不是颜色高级。</text>
+<rect x="72" y="184" width="1136" height="512" rx="28" fill="#111C34" stroke="#2B3A63"/>
+<rect x="72" y="184" width="260" height="512" rx="28" fill="#0F182B"/>
+<text x="112" y="244" fill="#E7EEFF" font-size="24" font-family="Arial" font-weight="700">Workspace</text>
+<rect x="104" y="282" width="196" height="44" rx="12" fill="#16233F"/><text x="144" y="311" fill="#DCE7FF" font-size="20" font-family="Arial">Overview</text>
+<rect x="104" y="338" width="196" height="44" rx="12" fill="#1C2C4D"/><text x="144" y="367" fill="#F5F7FF" font-size="20" font-family="Arial" font-weight="700">Projects</text>
+<rect x="104" y="394" width="196" height="44" rx="12" fill="#16233F"/><text x="144" y="423" fill="#DCE7FF" font-size="20" font-family="Arial">Settings</text>
+<rect x="332" y="184" width="876" height="82" rx="28" fill="#0F182B"/>
+<text x="380" y="234" fill="#F5F7FF" font-size="24" font-family="Arial" font-weight="700">Projects</text>
+<text x="520" y="234" fill="#90A7D6" font-size="20" font-family="Arial">/ Growth / 2026 Q1</text>
+<rect x="380" y="308" width="420" height="46" rx="14" fill="#16233F"/><text x="412" y="338" fill="#DCE7FF" font-size="20" font-family="Arial">Tab: All</text>
+<rect x="814" y="308" width="154" height="46" rx="14" fill="#16233F"/><text x="860" y="338" fill="#DCE7FF" font-size="20" font-family="Arial">Filter</text>
+<rect x="984" y="308" width="176" height="46" rx="14" fill="#E8F0FF"/><text x="1034" y="338" fill="#0F172A" font-size="20" font-family="Arial" font-weight="700">New project</text>
+<rect x="380" y="390" width="780" height="246" rx="22" fill="#0F182B" stroke="#27385F"/>
+<path d="M104 338 C54 338 40 338 26 338" stroke="#82B3FF" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="24" y="314" fill="#82B3FF" font-size="22" font-family="Arial">Sidebar = 一级导航</text>
+<path d="M380 234 C340 234 350 234 332 234" stroke="#A6FFD3" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="348" y="280" fill="#A6FFD3" font-size="22" font-family="Arial">Page title + breadcrumb</text>
+<path d="M380 330 C340 330 350 330 332 330" stroke="#FFC98A" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="340" y="376" fill="#FFC98A" font-size="22" font-family="Arial">二级切换 / tabs / filters</text>
+<text x="72" y="724" fill="#AFC0E5" font-size="22" font-family="Arial">一个清楚的导航结构 = 我在哪 + 我能去哪 + 当前这一页在解决什么任务。</text>
+</svg>

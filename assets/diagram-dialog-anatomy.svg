@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+<rect width="1200" height="760" rx="32" fill="#0F1424"/>
+<rect width="1200" height="760" fill="#0B1020" opacity="0.62"/>
+<text x="72" y="92" fill="#F3F6FF" font-size="44" font-family="Arial" font-weight="700">Dialog Anatomy / 弹窗图例</text>
+<rect x="290" y="160" width="620" height="420" rx="28" fill="#111C34" stroke="#31466F"/>
+<circle cx="860" cy="212" r="18" fill="#16223E"/><path d="M851 203 L869 221 M869 203 L851 221" stroke="#BFD0F4" stroke-width="3"/>
+<text x="338" y="244" fill="#F6F8FF" font-size="34" font-family="Arial" font-weight="700">Delete 12 selected files?</text>
+<text x="338" y="302" fill="#AFC0E5" font-size="22" font-family="Arial">This action cannot be undone. You can move them to the archive instead if you only want to hide them from the current workspace.</text>
+<rect x="338" y="390" width="256" height="64" rx="18" fill="#16223E" stroke="#344A79"/><text x="402" y="430" fill="#DCE7FF" font-size="24" font-family="Arial">Move to archive</text>
+<rect x="614" y="390" width="248" height="64" rx="18" fill="#562432" stroke="#8A4152"/><text x="685" y="430" fill="#FFE5E9" font-size="24" font-family="Arial" font-weight="700">Delete forever</text>
+<path d="M162 242 C222 242 250 242 290 242" stroke="#82B3FF" stroke-width="4" stroke-dasharray="8 10"/><text x="72" y="250" fill="#82B3FF" font-size="22" font-family="Arial">标题必须直接说明后果</text>
+<path d="M162 302 C222 302 250 302 290 302" stroke="#A6FFD3" stroke-width="4" stroke-dasharray="8 10"/><text x="72" y="310" fill="#A6FFD3" font-size="22" font-family="Arial">描述解释风险 / 替代方案</text>
+<path d="M930 212 C980 212 1000 212 1060 212" stroke="#FFC98A" stroke-width="4" stroke-dasharray="8 10"/><text x="878" y="162" fill="#FFC98A" font-size="22" font-family="Arial">Close</text>
+<path d="M930 422 C980 422 1000 422 1060 422" stroke="#FF9BA7" stroke-width="4" stroke-dasharray="8 10"/><text x="880" y="476" fill="#FFB4BD" font-size="22" font-family="Arial">危险主操作</text>
+<text x="72" y="676" fill="#DDE7FF" font-size="28" font-family="Arial" font-weight="700">原则</text>
+<text x="72" y="714" fill="#AFC0E5" font-size="22" font-family="Arial">Dialog 用于需要用户停下来做决定的时刻；如果内容太长或任务太复杂，考虑用 Drawer / 页面。</text>
+</svg>

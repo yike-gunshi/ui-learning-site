@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" fill="none">
+<rect width="1200" height="720" rx="32" fill="#0F1527"/>
+<text x="72" y="96" fill="#F5F7FF" font-size="44" font-family="Arial" font-weight="700">Empty State / 空状态图例</text>
+<text x="72" y="136" fill="#96A9D1" font-size="22" font-family="Arial">空状态不只是“没有内容”，而是帮助用户理解为什么没有，以及接下来能做什么。</text>
+<rect x="120" y="220" width="960" height="380" rx="28" fill="#111C34" stroke="#2B3A63"/>
+<circle cx="600" cy="332" r="46" fill="#172440"/>
+<rect x="578" y="310" width="44" height="44" rx="12" fill="#DCE8FF"/>
+<text x="438" y="426" fill="#F3F6FF" font-size="34" font-family="Arial" font-weight="700">No invoices yet</text>
+<text x="324" y="470" fill="#AFC0E5" font-size="22" font-family="Arial">Create your first invoice to start tracking payments and customer balances.</text>
+<rect x="466" y="522" width="268" height="58" rx="16" fill="#E8F0FF"/>
+<text x="536" y="558" fill="#0F172A" font-size="24" font-family="Arial" font-weight="700">Create invoice</text>
+<path d="M880 332 C948 332 982 332 1036 332" stroke="#82B3FF" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="846" y="288" fill="#82B3FF" font-size="22" font-family="Arial">图标 / 插图</text>
+<path d="M880 424 C948 424 982 424 1036 424" stroke="#A6FFD3" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="826" y="432" fill="#A6FFD3" font-size="22" font-family="Arial">标题解释当前状态</text>
+<path d="M880 470 C948 470 982 470 1036 470" stroke="#FFC98A" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="830" y="478" fill="#FFC98A" font-size="22" font-family="Arial">描述说明原因 / 收益</text>
+<path d="M880 550 C948 550 982 550 1036 550" stroke="#FFB2BC" stroke-width="4" stroke-dasharray="8 10"/>
+<text x="846" y="558" fill="#FFB2BC" font-size="22" font-family="Arial">CTA 给出下一步</text>
+<text x="72" y="660" fill="#AFC0E5" font-size="22" font-family="Arial">一个好的空状态 = 当前状态 + 原因/价值 + 下一步。不要只写“暂无数据”。</text>
+</svg>
